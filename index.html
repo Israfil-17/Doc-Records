@@ -6,14 +6,12 @@
 <meta name="claude:search" content="A phone-friendly form for keeping doctor records as a medical representative: drugs, workplaces, clinic and visit days. Search, filter and export the list to Excel.">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef3f4;--card:#fff;--ink:#12262b;--dim:#566b70;--line:#c5d3d6;--acc:#0b6e75;--on:#fff;--bad:#b3261e}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1a1d;--card:#172529;--ink:#e6f0f1;--dim:#9db2b6;--line:#304449;--acc:#55c2c9;--on:#062427;--bad:#ff8a80}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f1a1d;--card:#172529;--ink:#e6f0f1;--dim:#9db2b6;--line:#304449;--acc:#55c2c9;--on:#062427;--bad:#ff8a80}
+:root{color-scheme:light;--bg:#fff8f1;--card:#fff;--ink:#241c4a;--dim:#655c8a;--line:#e6dcf7;--acc:#6d3ff0;--on:#fff;--bad:#c2255c}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*:before,*:after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 'Atkinson Hyperlegible',system-ui,sans-serif}
 main{max-width:560px;margin:auto;padding:12px}
-h1{font-size:24px;margin:4px 0 12px}h2{font-size:18px;margin:0}
+h1{font-size:24px;margin:4px 0 12px;padding:16px;border-radius:16px;color:#fff;background:linear-gradient(120deg,#6d3ff0,#d6336c)}h2{font-size:18px;margin:0;color:var(--acc)}
 section,article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
 label,.l{display:block;margin:12px 0 4px;color:var(--dim);font-size:14px}
 input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px;margin-bottom:4px}
@@ -39,7 +37,7 @@ button.on,button.main{background:var(--acc);border-color:var(--acc);color:var(--
 const Z=['Harithiyah','Mansour','Yarmouk','Qadisiyah'],
 S=['Cardiologist','Cardio-Interventionist','Electrocardiologist','Cardiothoracic','Endocrinologist','Nephrologist','Neurosurgeon','Neuromedicine','Internist','GP','Surgeon','Urologist','Oncologist','Orthopedist','Hematologist'],
 D={'Tri-Pland':['160/5/12.5','160/10/12.5','160/10/25'],'Telmicand':['40','80','40/12.5','80/12.5'],'Flactor':['2.5','5'],'Rioxaban':['10','15','20'],'Sacoplus':['24/26','49/51'],'Nebiloc':['5']},
-ABC=['A','B','C'],REL=['0 (No Relationship)','1 (New)','2 (Face Familiar)','3 (Product Familiar)','4 (Name Basis)','5 (Visit Anytime)'],relName=v=>v?REL[v]:'',DAYS=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday'],KEY='doctor-records-v1';
+ABC=['A','B','C'],REL=['0 (No Relationship)','1 (New)','2 (Familiar Face or Product)','3 (Familiar Face and Product)','4 (Name Basis)','5 (Visit Anytime)'],relName=v=>v?REL[v]:'',DAYS=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday'],KEY='doctor-records-v1';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const drug=()=>({name:'',doses:[],pot:'',num:'',loy:'',comp:['']});
 const blank=()=>({id:'',name:'',zone:'',spec:'',cls:'',drugs:[drug(),drug(),drug()],gov:[''],priv:[''],pharm:'',pharmacists:[''],secs:[''],clinic:[],visit:[],consult:[],surgery:[],prio:'',rel:''});
